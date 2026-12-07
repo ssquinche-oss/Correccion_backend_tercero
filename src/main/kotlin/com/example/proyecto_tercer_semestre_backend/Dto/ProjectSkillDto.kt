@@ -7,7 +7,7 @@ data class ProjectDTO(
     val title: String?,
     val estimate: Int?,
     val description: String?,
-    val estimatedTime: Date?,
+    val estimatedTime: Int?,
     val workLevel: String?,
     val typeWork: String?,
     val skills: List<SkillDTO>,
@@ -27,4 +27,14 @@ data class UsersDTO(
     val email: String?,
     val contact: String?,
     val status: String?
+)
+
+data class PageResponse<T>(
+    val content: List<T>,
+    val page: Int,
+    val size: Int,
+    val totalElements: Long,
+    val totalPages: Int,
+    val first: Boolean,
+    val last: Boolean
 )
