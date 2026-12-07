@@ -18,8 +18,8 @@ class ProjectSkillsController {
     lateinit var projectSkillService: ProjectSkillsService
 
     @GetMapping
-    fun getAllProjectsWithSkills(): ResponseEntity<List<ProjectDTO>> {
-        val projectSkillDtos = projectSkillService.getAllProjectsWithSkill()
+    fun getAllProjectsWithSkill(): ResponseEntity<List<ProjectDTO>> {
+        val projectSkillDtos = projectSkillService.getAllProjectsWithSkills()
         return ResponseEntity.ok(projectSkillDtos)
     }
 }

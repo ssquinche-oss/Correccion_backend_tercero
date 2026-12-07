@@ -44,4 +44,16 @@ class UsersService {
         }
     }
 
+    fun remove (id: Int){
+        try {
+            usersRepository.findById(id)
+                ?:throw  Exception("id no existe")
+            usersRepository.deleteById(id)
+        }
+        catch (ex: Exception){
+            throw ResponseStatusException(HttpStatus.NOT_FOUND,ex.message)
+        }
+        return
+    }
+
 }

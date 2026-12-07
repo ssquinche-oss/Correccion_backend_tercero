@@ -16,9 +16,9 @@ spring:
     schemas: public
 
   datasource:
-    url: jdbc:postgresql://lallah.db.elephantsql.com:5432/pdmbdgst?socketTimeout=3
-    username: pdmbdgst
-    password: QlxIsSgMS57-IYHxJ6O8Pzg0YCpWnQYp
+    url: jdbc:postgresql://localhost:5432/HerramientasSem7_correccion
+    username: postgres
+    password: postgres123
     driverClassName: org.postgresql.Driver
 
 
