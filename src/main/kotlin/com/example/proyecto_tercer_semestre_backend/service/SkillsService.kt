@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException
 import java.lang.Exception
+import com.example.proyecto_tercer_semestre_backend.model.Project
+import com.example.proyecto_tercer_semestre_backend.repository.ProjectRepository
 
 @Service
 class SkillsService {
@@ -16,9 +18,26 @@ class SkillsService {
         return skillsRepository.findAll()
     }
 
-    fun save (skills: Skills):Skills{
+    @Autowired
+    lateinit var projectRepository: ProjectRepository
+
+    fun save(skills: Skills): Skills {
+        val idExiste = skills.idProject != null && projectRepository.existsById(skills.idProject!!)
+        if (!idExiste) {
+            val nuevo = Project().apply {
+                title = "Proyecto automático"
+                description = "Creado desde skills"
+                estimate = 0
+                workLevel = "basico"
+                typeWork = "general"
+                estimatedTime = java.util.Date()
+            }
+            val creado = projectRepository.save(nuevo)
+            skills.idProject = creado.id
+        }
         return skillsRepository.save(skills)
     }
+
     fun update(skills: Skills):Skills {
         try {
             skillsRepository.findById(skills.id)

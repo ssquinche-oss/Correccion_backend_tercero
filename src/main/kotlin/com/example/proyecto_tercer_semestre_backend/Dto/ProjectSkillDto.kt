@@ -7,7 +7,7 @@ data class ProjectDTO(
     val title: String?,
     val estimate: Int?,
     val description: String?,
-    val estimatedTime: Int?,
+    val estimatedTime: Date?,
     val workLevel: String?,
     val typeWork: String?,
     val skills: List<SkillDTO>,

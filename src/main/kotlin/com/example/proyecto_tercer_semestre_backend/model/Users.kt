@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.Table
+import jakarta.persistence.Transient
 
 @Entity
 @Table(name = "users")
@@ -13,11 +14,14 @@ class Users {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     @Column(updatable = false)
-    var id:Int?= null
-    var fullname:String?= null
-    var email:String?= null
-    var contact: String?= null
-    var status:String?= null
-    @Column(name = "id_project")
-    var idProject:Int?= null
+    var id: Int? = null
+    var fullname: String? = null
+    var email: String? = null
+    var contact: String? = null
+    @Column(name = "id_skill")
+    var idSkill: Int? = null
+    @Transient
+    var status: String? = null
+    @Transient
+    var idProject: Int? = null
 }
