@@ -44,4 +44,14 @@ class SkillsService {
         }
     }
 
+    fun remove (id: Int){
+        try {
+            if (!skillsRepository.existsById(id)) throw Exception("id no existe")
+            skillsRepository.deleteById(id)
+        }
+        catch (ex: Exception){
+            throw ResponseStatusException(HttpStatus.NOT_FOUND,ex.message)
+        }
+    }
+
 }

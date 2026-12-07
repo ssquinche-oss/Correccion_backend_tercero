@@ -32,4 +32,10 @@ class SkillsController {
     fun updateData (@RequestBody skills: Skills): ResponseEntity<Skills> {
         return ResponseEntity(skillsService.updateData(skills), HttpStatus.OK)
     }
+
+    @DeleteMapping("/{id}")
+    fun removeData (@PathVariable id: Int) {
+        return skillsService.remove(id)
+    }
+
 }
