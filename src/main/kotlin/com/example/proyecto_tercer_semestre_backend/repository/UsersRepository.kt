@@ -7,5 +7,6 @@ import org.springframework.stereotype.Repository
 @Repository
 interface UsersRepository:JpaRepository <Users,Int> {
     fun findById(id:Int?):Users?
-    fun findByIdProject(idProject: Int): List<Users>
+
+    fun buscarUsusario(i: Int): Users?
 }

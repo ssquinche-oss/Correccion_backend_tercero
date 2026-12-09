@@ -4,6 +4,7 @@ import com.example.proyecto_tercer_semestre_backend.model.Users
 import com.example.proyecto_tercer_semestre_backend.repository.UsersRepository
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.HttpStatus
+import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException
 import java.lang.Exception
@@ -13,6 +14,10 @@ class UsersService {
     lateinit var usersRepository: UsersRepository
     fun list() :List<Users>{
         return usersRepository.findAll()
+    }
+
+    fun getById(id: Int): Users? {
+        return usersRepository.buscarUsusario(id)
     }
 
     fun save (users: Users): Users {

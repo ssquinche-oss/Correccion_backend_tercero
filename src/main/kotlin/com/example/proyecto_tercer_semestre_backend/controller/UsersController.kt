@@ -19,6 +19,11 @@ class UsersController {
         return usersService.list()
     }
 
+    @GetMapping("/{id}")
+    fun get (@PathVariable id: Int): ResponseEntity<Users?> {
+        return ResponseEntity(usersService.getById(id), HttpStatus.OK)
+    }
+
     @PostMapping
     fun save(@RequestBody users: Users): Users?{
         return usersService.save(users)

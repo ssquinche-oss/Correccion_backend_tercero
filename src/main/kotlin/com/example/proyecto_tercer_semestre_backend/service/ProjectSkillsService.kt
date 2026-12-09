@@ -50,16 +50,7 @@ class ProjectSkillsService {
             )
         }
 
-        val users = usersRepository.findByIdProject(projectId).map {
-            UsersDTO(
-                id = it.id,
-                idProject = it.idProject,
-                fullname = it.fullname,
-                email = it.email,
-                contact = it.contact,
-                status = it.status
-            )
-        }
+        val users = emptyList<UsersDTO>()
 
         return ProjectDTO(
             id = project.id,
