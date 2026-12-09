@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException
 import java.lang.Exception
+import org.springframework.data.repository.findByIdOrNull
 
 @Service
 class ProjectsService {
@@ -16,6 +17,10 @@ class ProjectsService {
 
     fun list() :List<Project>{
         return projectRepository.findAll()
+    }
+
+    fun getById(id: Int): Project? {
+        return projectRepository.findByIdOrNull(id)
     }
 
     fun save (project: Project):Project{

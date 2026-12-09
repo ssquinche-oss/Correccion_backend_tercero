@@ -27,6 +27,11 @@ class ProjectsController {
     fun list():List<Project>{
     return projectsService.list()
     }
+    @GetMapping("/{id}")
+    fun get (@PathVariable id: Int): ResponseEntity<Project?> {
+        return ResponseEntity(projectsService.getById(id), HttpStatus.OK)
+    }
+
     @PostMapping
     fun save(@RequestBody projects: Project):Project?{
         return projectsService.save(projects)

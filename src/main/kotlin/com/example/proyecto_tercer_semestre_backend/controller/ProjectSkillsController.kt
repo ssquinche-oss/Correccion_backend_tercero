@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController
 @RestController
 @RequestMapping("/projectSkills")
 @CrossOrigin(methods = [RequestMethod.GET, RequestMethod.POST, RequestMethod.PATCH, RequestMethod.PUT, RequestMethod.DELETE])
-class ProjectSkillsV2Controller {
+class ProjectSkillsController {
     @Autowired
     lateinit var projectSkillService: ProjectSkillsService
 

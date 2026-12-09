@@ -9,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException
 import java.lang.Exception
 import com.example.proyecto_tercer_semestre_backend.model.Project
 import com.example.proyecto_tercer_semestre_backend.repository.ProjectRepository
+import org.springframework.data.repository.findByIdOrNull
 
 @Service
 class SkillsService {
@@ -36,6 +37,10 @@ class SkillsService {
             skills.idProject = creado.id
         }
         return skillsRepository.save(skills)
+    }
+
+    fun getById(id: Int): Skills? {
+        return skillsRepository.findByIdOrNull(id)
     }
 
     fun update(skills: Skills):Skills {
