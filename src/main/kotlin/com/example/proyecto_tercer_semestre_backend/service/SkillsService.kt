@@ -9,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException
 import java.lang.Exception
 import com.example.proyecto_tercer_semestre_backend.model.Project
 import com.example.proyecto_tercer_semestre_backend.repository.ProjectRepository
+import org.springframework.data.repository.findByIdOrNull
 
 @Service
 class SkillsService {
