@@ -1,7 +1,10 @@
 package com.example.proyecto_tercer_semestre_backend.service
 
+import com.example.proyecto_tercer_semestre_backend.Dto.DtoProyectoCompleto
 import com.example.proyecto_tercer_semestre_backend.model.Project
 import com.example.proyecto_tercer_semestre_backend.repository.ProjectRepository
+import com.example.proyecto_tercer_semestre_backend.repository.SkillsRepository
+import com.example.proyecto_tercer_semestre_backend.repository.UsersRepository
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpStatus
@@ -63,5 +66,4 @@ class ProjectsService {
             throw ResponseStatusException(HttpStatus.NOT_FOUND,ex.message)
         }
     }
-
 }

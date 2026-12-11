@@ -18,11 +18,6 @@ class SkillsController {
         return skillsService.list()
     }
 
-    @GetMapping("/{id}")
-    fun get (@PathVariable id: Int): ResponseEntity<Skills?> {
-        return ResponseEntity(skillsService.getById(id), HttpStatus.OK)
-    }
-
     @PostMapping
     fun save(@RequestBody skills: Skills): Skills?{
         return skillsService.save(skills)

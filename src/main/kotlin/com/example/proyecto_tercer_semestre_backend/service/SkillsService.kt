@@ -39,10 +39,6 @@ class SkillsService {
         return skillsRepository.save(skills)
     }
 
-    fun getById(id: Int): Skills? {
-        return skillsRepository.findByIdOrNull(id)
-    }
-
     fun update(skills: Skills):Skills {
         try {
             skillsRepository.findById(skills.id)

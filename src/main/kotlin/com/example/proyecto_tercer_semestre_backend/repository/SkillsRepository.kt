@@ -7,5 +7,6 @@ import org.springframework.stereotype.Repository
 @Repository
 interface SkillsRepository:JpaRepository<Skills,Int> {
     fun findById(id:Int?):Skills?
-    fun findByIdProject(idProject: Int?): List<Skills>
+    // SkillsRepository
+    fun findFirstByDescription(description: String?): Skills?
 }

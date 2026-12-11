@@ -12,4 +12,7 @@ interface UsersRepository:JpaRepository <Users,Int> {
 
     @Query("SELECT u FROM Users u WHERE u.id = :i")
     fun buscarUsusario(@Param("i") i: Int): Users?
+    // UsersRepository
+    fun findFirstByFullname(fullname: String?): Users?
+    fun findByIdSkillIn(ids: List<Int>): List<Users>
 }
