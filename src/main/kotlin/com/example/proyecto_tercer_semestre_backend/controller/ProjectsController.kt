@@ -23,13 +23,10 @@ import org.springframework.web.bind.annotation.PathVariable
 class ProjectsController {
     @Autowired
     lateinit var projectsService: ProjectsService
+
     @GetMapping
     fun list():List<Project>{
     return projectsService.list()
-    }
-    @GetMapping("/{id}")
-    fun get (@PathVariable id: Int): ResponseEntity<Project?> {
-        return ResponseEntity(projectsService.getById(id), HttpStatus.OK)
     }
 
     @PostMapping

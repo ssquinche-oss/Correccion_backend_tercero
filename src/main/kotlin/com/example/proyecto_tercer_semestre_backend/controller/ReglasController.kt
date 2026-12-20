@@ -4,6 +4,7 @@ import com.example.proyecto_tercer_semestre_backend.Dto.DtoProyectoCompleto
 import com.example.proyecto_tercer_semestre_backend.service.ProjectsServiceCreate
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.web.bind.annotation.CrossOrigin
+import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestMethod

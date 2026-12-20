@@ -19,7 +19,7 @@ class Project {
     var estimate: Int? = null
     var description: String?= null
     @Column (name = "estimated_time")
-    var estimatedTime: Date?=null
+    var estimatedTime: Int?=null
     @Column (name = "work_level")
     var workLevel: String?=null
     @Column (name = "type_work")
