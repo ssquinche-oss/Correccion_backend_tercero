@@ -31,7 +31,7 @@ class SkillsService {
                 estimate = 0
                 workLevel = "basico"
                 typeWork = "general"
-                estimatedTime = java.util.Date()
+                estimatedTime = 0
             }
             val creado = projectRepository.save(nuevo)
             skills.idProject = creado.id
